@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Baseline for every PostHog repository. A repository extends this preset first and adds its own rules after it.",
+  "extends": ["config:best-practices"],
+  "minimumReleaseAge": "7 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "addLabels": ["security"],
+    "minimumReleaseAge": "7 days"
+  },
+  "packageRules": [
+    {
+      "description": "config:best-practices waits 3 days for npm releases. Raise it to the 7 days every other datasource waits.",
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "These datasources publish no release dates, except Docker Hub. Without a date, Renovate would hold the update forever. An update that has a date still waits 7 days.",
+      "matchDatasources": ["docker", "deb", "git-refs", "git-tags"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "A major update can need code changes, so a person opens it from the Dependency Dashboard.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
