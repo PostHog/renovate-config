@@ -24,4 +24,4 @@ jobs:
 
       # A preset that fails to parse stops Renovate in every repository that extends it.
       - name: Validate
-        run: npx --yes --package renovate@45.20.1 -- renovate-config-validator --strict --no-global default.json .github/renovate.json5
+        run: npx --yes --package renovate@45.32.2 -- renovate-config-validator --strict --no-global default.json .github/renovate.json5
